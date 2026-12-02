@@ -249,6 +249,11 @@
           <h2 id="res-name" class="text-2xl sm:text-[26px] font-bold font-mincho text-stone-900 tracking-wider">
             お姫様の名前
           </h2>
+
+
+
+
+
           <p id="res-subtitle" class="text-xs font-mincho text-stone-500 mt-0.5"></p>
 
           <!-- キーワード -->
@@ -523,6 +528,7 @@
       {
         id: "eastsunwestmoon",
         name: "フレイヤ",
+        isCustomName: true,
         subtitle: "『東の太陽と西の月の娘』",
         catchcopy: "風と知恵を味方に、ガラスの山を越える冒険者",
         source: "ノルウェーの昔話",
@@ -565,6 +571,7 @@
       {
         id: "kingthrushbeard",
         name: "オーレリア",
+        isCustomName: true,
         subtitle: "『ツグミ髭の王さま』のお姫さま",
         catchcopy: "高いプライドをほどいて、土の温もりを知る",
         source: "グリム童話（ドイツ）",
@@ -576,7 +583,7 @@
         action: "自分の手で簡単な料理やお茶を丁寧に作る",
         svg: `<svg viewBox="0 0 100 100" class="w-full h-full"><path d="M32 62 C32 74, 68 74, 68 62 L64 46 L36 46 Z" fill="#d97706" stroke="#78350f" stroke-width="2"/><path d="M66 50 C76 50, 76 62, 66 62" fill="none" stroke="#78350f" stroke-width="2.5"/><path d="M44 36 Q46 28 44 22 M54 36 Q56 28 54 22" stroke="#9ca3af" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`
       },
-     {
+  {
         id: "sevenravens",
         name: "ボフダンカ",
         subtitle: "『七羽のカラス』の妹",
@@ -594,6 +601,7 @@
       {
         id: "catskin",
         name: "セレーネ",
+        isCustomName: true,
         subtitle: "『ねこの皮を着た娘』『ねこっ皮』",
         catchcopy: "猫の毛皮の下に隠した、星空のようなドレス",
         source: "グリム童話（ドイツ）",
@@ -744,6 +752,23 @@
       document.getElementById("res-svg").innerHTML = princess.svg;
       document.getElementById("res-catchcopy").textContent = `〜 ${princess.catchcopy} 〜`;
       document.getElementById("res-name").textContent = princess.name;
+
+
+
+document.getElementById("res-source").textContent = princess.source;
+      document.getElementById("res-svg").innerHTML = princess.svg;
+      document.getElementById("res-catchcopy").textContent = `〜 ${princess.catchcopy} 〜`;
+      const resNameEl = document.getElementById("res-name");
+      resNameEl.textContent = princess.name;
+      resNameEl.classList.toggle("text-indigo-800", Boolean(princess.isCustomName));
+      resNameEl.classList.toggle("text-stone-900", !princess.isCustomName);
+      document.getElementById("res-subtitle").textContent = princess.subtitle;
+      document.getElementById("res-message").textContent = `「${princess.message}」`;
+
+
+
+
+
       document.getElementById("res-subtitle").textContent = princess.subtitle;
       document.getElementById("res-message").textContent = `「${princess.message}」`;
 
